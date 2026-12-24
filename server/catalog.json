@@ -1,0 +1,2226 @@
+[
+ {
+  "name": "ChatGPT",
+  "url": "https://chatgpt.com",
+  "plan": "Plus",
+  "price": 20.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "ChatGPT Pro",
+  "url": "https://chatgpt.com",
+  "plan": "Pro",
+  "price": 200.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Claude",
+  "url": "https://claude.ai",
+  "plan": "Pro",
+  "price": 20.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Claude Max",
+  "url": "https://claude.ai",
+  "plan": "Max 5x",
+  "price": 100.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Gemini",
+  "url": "https://gemini.google.com",
+  "plan": "Google AI Pro",
+  "price": 19.99,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Gemini Ultra",
+  "url": "https://gemini.google.com",
+  "plan": "Google AI Ultra",
+  "price": 249.99,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Perplexity",
+  "url": "https://www.perplexity.ai",
+  "plan": "Pro",
+  "price": 20.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Grok",
+  "url": "https://grok.com",
+  "plan": "SuperGrok",
+  "price": 30.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Microsoft Copilot",
+  "url": "https://copilot.microsoft.com",
+  "plan": "Pro",
+  "price": 20.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "GitHub Copilot",
+  "url": "https://github.com/features/copilot",
+  "plan": "Pro",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Cursor",
+  "url": "https://cursor.com",
+  "plan": "Pro",
+  "price": 20.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Windsurf",
+  "url": "https://windsurf.com",
+  "plan": "Pro",
+  "price": 15.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Devin",
+  "url": "https://devin.ai",
+  "plan": "Core",
+  "price": 20.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Replit",
+  "url": "https://replit.com",
+  "plan": "Core",
+  "price": 25.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Lovable",
+  "url": "https://lovable.dev",
+  "plan": "Pro",
+  "price": 25.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "v0",
+  "url": "https://v0.dev",
+  "plan": "Premium",
+  "price": 20.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Bolt",
+  "url": "https://bolt.new",
+  "plan": "Pro",
+  "price": 25.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Midjourney",
+  "url": "https://www.midjourney.com",
+  "plan": "Basic",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Runway",
+  "url": "https://runwayml.com",
+  "plan": "Standard",
+  "price": 15.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Pika",
+  "url": "https://pika.art",
+  "plan": "Standard",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "ElevenLabs",
+  "url": "https://elevenlabs.io",
+  "plan": "Starter",
+  "price": 5.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Suno",
+  "url": "https://suno.com",
+  "plan": "Pro",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Udio",
+  "url": "https://www.udio.com",
+  "plan": "Standard",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Character.AI",
+  "url": "https://character.ai",
+  "plan": "c.ai+",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Poe",
+  "url": "https://poe.com",
+  "plan": "Subscription",
+  "price": 19.99,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Jasper",
+  "url": "https://www.jasper.ai",
+  "plan": "Creator",
+  "price": 49.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Copy.ai",
+  "url": "https://www.copy.ai",
+  "plan": "Starter",
+  "price": 49.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Writesonic",
+  "url": "https://writesonic.com",
+  "plan": "Individual",
+  "price": 20.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Grammarly",
+  "url": "https://www.grammarly.com",
+  "plan": "Pro",
+  "price": 30.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "QuillBot",
+  "url": "https://quillbot.com",
+  "plan": "Premium",
+  "price": 19.95,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Otter.ai",
+  "url": "https://otter.ai",
+  "plan": "Pro",
+  "price": 16.99,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Fireflies.ai",
+  "url": "https://fireflies.ai",
+  "plan": "Pro",
+  "price": 18.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Descript",
+  "url": "https://www.descript.com",
+  "plan": "Hobbyist",
+  "price": 24.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Leonardo.Ai",
+  "url": "https://leonardo.ai",
+  "plan": "Apprentice",
+  "price": 12.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Ideogram",
+  "url": "https://ideogram.ai",
+  "plan": "Basic",
+  "price": 8.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Krea",
+  "url": "https://www.krea.ai",
+  "plan": "Basic",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "HeyGen",
+  "url": "https://www.heygen.com",
+  "plan": "Creator",
+  "price": 29.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Synthesia",
+  "url": "https://www.synthesia.io",
+  "plan": "Starter",
+  "price": 29.0,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Mistral Le Chat",
+  "url": "https://chat.mistral.ai",
+  "plan": "Pro",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "DeepL",
+  "url": "https://www.deepl.com",
+  "plan": "Starter",
+  "price": 10.49,
+  "cycle": "monthly",
+  "category": "AI"
+ },
+ {
+  "name": "Netflix",
+  "url": "https://www.netflix.com",
+  "plan": "Standard",
+  "price": 17.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Disney+",
+  "url": "https://www.disneyplus.com",
+  "plan": "Premium",
+  "price": 15.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Hulu",
+  "url": "https://www.hulu.com",
+  "plan": "With ads",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Max",
+  "url": "https://www.max.com",
+  "plan": "Standard",
+  "price": 16.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Amazon Prime Video",
+  "url": "https://www.primevideo.com",
+  "plan": "Standalone",
+  "price": 8.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Apple TV+",
+  "url": "https://tv.apple.com",
+  "plan": "Monthly",
+  "price": 12.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Paramount+",
+  "url": "https://www.paramountplus.com",
+  "plan": "With Showtime",
+  "price": 12.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Peacock",
+  "url": "https://www.peacocktv.com",
+  "plan": "Premium",
+  "price": 10.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "YouTube Premium",
+  "url": "https://www.youtube.com/premium",
+  "plan": "Individual",
+  "price": 13.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "YouTube TV",
+  "url": "https://tv.youtube.com",
+  "plan": "Base",
+  "price": 82.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Crunchyroll",
+  "url": "https://www.crunchyroll.com",
+  "plan": "Fan",
+  "price": 7.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Sling TV",
+  "url": "https://www.sling.com",
+  "plan": "Orange",
+  "price": 45.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Fubo",
+  "url": "https://www.fubo.tv",
+  "plan": "Pro",
+  "price": 84.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Philo",
+  "url": "https://www.philo.com",
+  "plan": "Base",
+  "price": 28.0,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Starz",
+  "url": "https://www.starz.com",
+  "plan": "Monthly",
+  "price": 10.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "MGM+",
+  "url": "https://www.mgmplus.com",
+  "plan": "Monthly",
+  "price": 6.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "AMC+",
+  "url": "https://www.amcplus.com",
+  "plan": "Monthly",
+  "price": 8.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "BritBox",
+  "url": "https://www.britbox.com",
+  "plan": "Monthly",
+  "price": 8.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Mubi",
+  "url": "https://mubi.com",
+  "plan": "Standard",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Shudder",
+  "url": "https://www.shudder.com",
+  "plan": "Monthly",
+  "price": 6.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Criterion Channel",
+  "url": "https://www.criterionchannel.com",
+  "plan": "Monthly",
+  "price": 10.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "ESPN+",
+  "url": "https://plus.espn.com",
+  "plan": "Monthly",
+  "price": 11.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "DAZN",
+  "url": "https://www.dazn.com",
+  "plan": "Standard",
+  "price": 29.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "NBA League Pass",
+  "url": "https://www.nba.com/watch/league-pass-stream",
+  "plan": "Premium",
+  "price": 22.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "NFL+",
+  "url": "https://www.nfl.com/plus",
+  "plan": "Premium",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "MLB.TV",
+  "url": "https://www.mlb.com/live-stream-games",
+  "plan": "Monthly",
+  "price": 29.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Twitch Turbo",
+  "url": "https://www.twitch.tv/turbo",
+  "plan": "Turbo",
+  "price": 11.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Curiosity Stream",
+  "url": "https://curiositystream.com",
+  "plan": "Standard",
+  "price": 4.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Discovery+",
+  "url": "https://www.discoveryplus.com",
+  "plan": "Ad-free",
+  "price": 8.99,
+  "cycle": "monthly",
+  "category": "Streaming"
+ },
+ {
+  "name": "Spotify",
+  "url": "https://open.spotify.com",
+  "plan": "Premium",
+  "price": 12.99,
+  "cycle": "monthly",
+  "category": "Music"
+ },
+ {
+  "name": "Apple Music",
+  "url": "https://music.apple.com",
+  "plan": "Individual",
+  "price": 10.99,
+  "cycle": "monthly",
+  "category": "Music"
+ },
+ {
+  "name": "YouTube Music",
+  "url": "https://music.youtube.com",
+  "plan": "Premium",
+  "price": 10.99,
+  "cycle": "monthly",
+  "category": "Music"
+ },
+ {
+  "name": "Amazon Music Unlimited",
+  "url": "https://music.amazon.com",
+  "plan": "Individual",
+  "price": 11.99,
+  "cycle": "monthly",
+  "category": "Music"
+ },
+ {
+  "name": "Tidal",
+  "url": "https://tidal.com",
+  "plan": "Individual",
+  "price": 10.99,
+  "cycle": "monthly",
+  "category": "Music"
+ },
+ {
+  "name": "Deezer",
+  "url": "https://www.deezer.com",
+  "plan": "Premium",
+  "price": 11.99,
+  "cycle": "monthly",
+  "category": "Music"
+ },
+ {
+  "name": "Pandora",
+  "url": "https://www.pandora.com",
+  "plan": "Premium",
+  "price": 10.99,
+  "cycle": "monthly",
+  "category": "Music"
+ },
+ {
+  "name": "SiriusXM",
+  "url": "https://www.siriusxm.com",
+  "plan": "All Access",
+  "price": 24.99,
+  "cycle": "monthly",
+  "category": "Music"
+ },
+ {
+  "name": "SoundCloud Go+",
+  "url": "https://soundcloud.com",
+  "plan": "Go+",
+  "price": 10.99,
+  "cycle": "monthly",
+  "category": "Music"
+ },
+ {
+  "name": "Qobuz",
+  "url": "https://www.qobuz.com",
+  "plan": "Studio",
+  "price": 12.99,
+  "cycle": "monthly",
+  "category": "Music"
+ },
+ {
+  "name": "Audible",
+  "url": "https://www.audible.com",
+  "plan": "Premium Plus",
+  "price": 14.95,
+  "cycle": "monthly",
+  "category": "Books"
+ },
+ {
+  "name": "Kindle Unlimited",
+  "url": "https://www.amazon.com/kindle-dbs/hz/subscribe/ku",
+  "plan": "Monthly",
+  "price": 11.99,
+  "cycle": "monthly",
+  "category": "Books"
+ },
+ {
+  "name": "Scribd",
+  "url": "https://www.scribd.com",
+  "plan": "Everand",
+  "price": 11.99,
+  "cycle": "monthly",
+  "category": "Books"
+ },
+ {
+  "name": "Blinkist",
+  "url": "https://www.blinkist.com",
+  "plan": "Premium",
+  "price": 15.99,
+  "cycle": "monthly",
+  "category": "Books"
+ },
+ {
+  "name": "Storytel",
+  "url": "https://www.storytel.com",
+  "plan": "Unlimited",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Books"
+ },
+ {
+  "name": "Libro.fm",
+  "url": "https://libro.fm",
+  "plan": "Monthly",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Books"
+ },
+ {
+  "name": "Medium",
+  "url": "https://medium.com",
+  "plan": "Member",
+  "price": 5.0,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "Substack",
+  "url": "https://substack.com",
+  "plan": "Paid subscription",
+  "price": 8.0,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "The New York Times",
+  "url": "https://www.nytimes.com",
+  "plan": "All Access",
+  "price": 25.0,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "The Washington Post",
+  "url": "https://www.washingtonpost.com",
+  "plan": "Digital",
+  "price": 12.0,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "The Wall Street Journal",
+  "url": "https://www.wsj.com",
+  "plan": "Digital",
+  "price": 38.99,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "The Economist",
+  "url": "https://www.economist.com",
+  "plan": "Digital",
+  "price": 22.0,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "Bloomberg",
+  "url": "https://www.bloomberg.com",
+  "plan": "Digital",
+  "price": 34.99,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "Financial Times",
+  "url": "https://www.ft.com",
+  "plan": "Standard Digital",
+  "price": 45.0,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "The Atlantic",
+  "url": "https://www.theatlantic.com",
+  "plan": "Digital",
+  "price": 8.33,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "The New Yorker",
+  "url": "https://www.newyorker.com",
+  "plan": "Digital",
+  "price": 8.33,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "Apple News+",
+  "url": "https://www.apple.com/apple-news",
+  "plan": "Monthly",
+  "price": 12.99,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "The Athletic",
+  "url": "https://www.nytimes.com/athletic",
+  "plan": "Monthly",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "Wired",
+  "url": "https://www.wired.com",
+  "plan": "Digital",
+  "price": 5.0,
+  "cycle": "monthly",
+  "category": "News"
+ },
+ {
+  "name": "Notion",
+  "url": "https://www.notion.so",
+  "plan": "Plus",
+  "price": 12.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Evernote",
+  "url": "https://evernote.com",
+  "plan": "Personal",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Todoist",
+  "url": "https://todoist.com",
+  "plan": "Pro",
+  "price": 5.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Things",
+  "url": "https://culturedcode.com/things",
+  "plan": "App",
+  "price": 49.99,
+  "cycle": "yearly",
+  "category": "Productivity"
+ },
+ {
+  "name": "TickTick",
+  "url": "https://ticktick.com",
+  "plan": "Premium",
+  "price": 35.99,
+  "cycle": "yearly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Obsidian Sync",
+  "url": "https://obsidian.md/sync",
+  "plan": "Standard",
+  "price": 5.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Craft",
+  "url": "https://www.craft.do",
+  "plan": "Plus",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Bear",
+  "url": "https://bear.app",
+  "plan": "Pro",
+  "price": 2.99,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Superhuman",
+  "url": "https://superhuman.com",
+  "plan": "Starter",
+  "price": 30.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Microsoft 365",
+  "url": "https://www.microsoft.com/microsoft-365",
+  "plan": "Personal",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Google Workspace",
+  "url": "https://workspace.google.com",
+  "plan": "Business Starter",
+  "price": 7.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Zoom",
+  "url": "https://zoom.us",
+  "plan": "Pro",
+  "price": 15.99,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Slack",
+  "url": "https://slack.com",
+  "plan": "Pro",
+  "price": 8.75,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Calendly",
+  "url": "https://calendly.com",
+  "plan": "Standard",
+  "price": 12.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Fantastical",
+  "url": "https://flexibits.com/fantastical",
+  "plan": "Individual",
+  "price": 6.99,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Linear",
+  "url": "https://linear.app",
+  "plan": "Basic",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Asana",
+  "url": "https://asana.com",
+  "plan": "Starter",
+  "price": 13.49,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Trello",
+  "url": "https://trello.com",
+  "plan": "Standard",
+  "price": 6.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Monday.com",
+  "url": "https://monday.com",
+  "plan": "Basic",
+  "price": 12.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "ClickUp",
+  "url": "https://clickup.com",
+  "plan": "Unlimited",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Airtable",
+  "url": "https://www.airtable.com",
+  "plan": "Team",
+  "price": 24.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Miro",
+  "url": "https://miro.com",
+  "plan": "Starter",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Loom",
+  "url": "https://www.loom.com",
+  "plan": "Business",
+  "price": 18.75,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "Raycast",
+  "url": "https://www.raycast.com",
+  "plan": "Pro",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "Productivity"
+ },
+ {
+  "name": "1Password",
+  "url": "https://1password.com",
+  "plan": "Individual",
+  "price": 2.99,
+  "cycle": "monthly",
+  "category": "Security"
+ },
+ {
+  "name": "Bitwarden",
+  "url": "https://bitwarden.com",
+  "plan": "Premium",
+  "price": 10.0,
+  "cycle": "yearly",
+  "category": "Security"
+ },
+ {
+  "name": "LastPass",
+  "url": "https://www.lastpass.com",
+  "plan": "Premium",
+  "price": 3.0,
+  "cycle": "monthly",
+  "category": "Security"
+ },
+ {
+  "name": "Dashlane",
+  "url": "https://www.dashlane.com",
+  "plan": "Premium",
+  "price": 4.99,
+  "cycle": "monthly",
+  "category": "Security"
+ },
+ {
+  "name": "NordVPN",
+  "url": "https://nordvpn.com",
+  "plan": "Basic",
+  "price": 12.99,
+  "cycle": "monthly",
+  "category": "Security"
+ },
+ {
+  "name": "ExpressVPN",
+  "url": "https://www.expressvpn.com",
+  "plan": "Monthly",
+  "price": 12.95,
+  "cycle": "monthly",
+  "category": "Security"
+ },
+ {
+  "name": "Surfshark",
+  "url": "https://surfshark.com",
+  "plan": "Starter",
+  "price": 15.45,
+  "cycle": "monthly",
+  "category": "Security"
+ },
+ {
+  "name": "Proton",
+  "url": "https://proton.me",
+  "plan": "Proton Unlimited",
+  "price": 12.99,
+  "cycle": "monthly",
+  "category": "Security"
+ },
+ {
+  "name": "Mullvad",
+  "url": "https://mullvad.net",
+  "plan": "Monthly",
+  "price": 5.5,
+  "cycle": "monthly",
+  "category": "Security"
+ },
+ {
+  "name": "Norton 360",
+  "url": "https://us.norton.com",
+  "plan": "Deluxe",
+  "price": 49.99,
+  "cycle": "yearly",
+  "category": "Security"
+ },
+ {
+  "name": "McAfee",
+  "url": "https://www.mcafee.com",
+  "plan": "Total Protection",
+  "price": 39.99,
+  "cycle": "yearly",
+  "category": "Security"
+ },
+ {
+  "name": "Malwarebytes",
+  "url": "https://www.malwarebytes.com",
+  "plan": "Premium",
+  "price": 44.99,
+  "cycle": "yearly",
+  "category": "Security"
+ },
+ {
+  "name": "Aura",
+  "url": "https://www.aura.com",
+  "plan": "Individual",
+  "price": 15.0,
+  "cycle": "monthly",
+  "category": "Security"
+ },
+ {
+  "name": "iCloud+",
+  "url": "https://www.icloud.com",
+  "plan": "50 GB",
+  "price": 0.99,
+  "cycle": "monthly",
+  "category": "Cloud storage"
+ },
+ {
+  "name": "iCloud+ 2TB",
+  "url": "https://www.icloud.com",
+  "plan": "2 TB",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Cloud storage"
+ },
+ {
+  "name": "Google One",
+  "url": "https://one.google.com",
+  "plan": "100 GB",
+  "price": 1.99,
+  "cycle": "monthly",
+  "category": "Cloud storage"
+ },
+ {
+  "name": "Dropbox",
+  "url": "https://www.dropbox.com",
+  "plan": "Plus",
+  "price": 11.99,
+  "cycle": "monthly",
+  "category": "Cloud storage"
+ },
+ {
+  "name": "OneDrive",
+  "url": "https://onedrive.live.com",
+  "plan": "100 GB",
+  "price": 1.99,
+  "cycle": "monthly",
+  "category": "Cloud storage"
+ },
+ {
+  "name": "Box",
+  "url": "https://www.box.com",
+  "plan": "Personal Pro",
+  "price": 14.0,
+  "cycle": "monthly",
+  "category": "Cloud storage"
+ },
+ {
+  "name": "pCloud",
+  "url": "https://www.pcloud.com",
+  "plan": "Premium",
+  "price": 4.99,
+  "cycle": "monthly",
+  "category": "Cloud storage"
+ },
+ {
+  "name": "Backblaze",
+  "url": "https://www.backblaze.com",
+  "plan": "Personal Backup",
+  "price": 9.0,
+  "cycle": "monthly",
+  "category": "Cloud storage"
+ },
+ {
+  "name": "Apple One",
+  "url": "https://www.apple.com/apple-one",
+  "plan": "Individual",
+  "price": 19.95,
+  "cycle": "monthly",
+  "category": "Bundles"
+ },
+ {
+  "name": "Amazon Prime",
+  "url": "https://www.amazon.com/prime",
+  "plan": "Monthly",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Shopping"
+ },
+ {
+  "name": "Walmart+",
+  "url": "https://www.walmart.com/plus",
+  "plan": "Monthly",
+  "price": 12.95,
+  "cycle": "monthly",
+  "category": "Shopping"
+ },
+ {
+  "name": "Costco",
+  "url": "https://www.costco.com",
+  "plan": "Gold Star",
+  "price": 65.0,
+  "cycle": "yearly",
+  "category": "Shopping"
+ },
+ {
+  "name": "Sam's Club",
+  "url": "https://www.samsclub.com",
+  "plan": "Club",
+  "price": 50.0,
+  "cycle": "yearly",
+  "category": "Shopping"
+ },
+ {
+  "name": "Target Circle 360",
+  "url": "https://www.target.com/circle",
+  "plan": "Monthly",
+  "price": 10.99,
+  "cycle": "monthly",
+  "category": "Shopping"
+ },
+ {
+  "name": "Instacart+",
+  "url": "https://www.instacart.com",
+  "plan": "Monthly",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Food"
+ },
+ {
+  "name": "DoorDash DashPass",
+  "url": "https://www.doordash.com/dashpass",
+  "plan": "Monthly",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Food"
+ },
+ {
+  "name": "Uber One",
+  "url": "https://www.uber.com/us/en/u/uber-one",
+  "plan": "Monthly",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Food"
+ },
+ {
+  "name": "Grubhub+",
+  "url": "https://www.grubhub.com/plus",
+  "plan": "Monthly",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Food"
+ },
+ {
+  "name": "HelloFresh",
+  "url": "https://www.hellofresh.com",
+  "plan": "Weekly box",
+  "price": 69.99,
+  "cycle": "weekly",
+  "category": "Food"
+ },
+ {
+  "name": "Blue Apron",
+  "url": "https://www.blueapron.com",
+  "plan": "Weekly box",
+  "price": 59.99,
+  "cycle": "weekly",
+  "category": "Food"
+ },
+ {
+  "name": "Factor",
+  "url": "https://www.factor75.com",
+  "plan": "Weekly box",
+  "price": 79.99,
+  "cycle": "weekly",
+  "category": "Food"
+ },
+ {
+  "name": "Home Chef",
+  "url": "https://www.homechef.com",
+  "plan": "Weekly box",
+  "price": 59.99,
+  "cycle": "weekly",
+  "category": "Food"
+ },
+ {
+  "name": "Xbox Game Pass",
+  "url": "https://www.xbox.com/xbox-game-pass",
+  "plan": "Ultimate",
+  "price": 19.99,
+  "cycle": "monthly",
+  "category": "Gaming"
+ },
+ {
+  "name": "PlayStation Plus",
+  "url": "https://www.playstation.com/ps-plus",
+  "plan": "Essential",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Gaming"
+ },
+ {
+  "name": "Nintendo Switch Online",
+  "url": "https://www.nintendo.com/switch/online",
+  "plan": "Individual",
+  "price": 19.99,
+  "cycle": "yearly",
+  "category": "Gaming"
+ },
+ {
+  "name": "EA Play",
+  "url": "https://www.ea.com/ea-play",
+  "plan": "Monthly",
+  "price": 5.99,
+  "cycle": "monthly",
+  "category": "Gaming"
+ },
+ {
+  "name": "Ubisoft+",
+  "url": "https://www.ubisoft.com/ubisoft-plus",
+  "plan": "Classics",
+  "price": 7.99,
+  "cycle": "monthly",
+  "category": "Gaming"
+ },
+ {
+  "name": "Apple Arcade",
+  "url": "https://www.apple.com/apple-arcade",
+  "plan": "Monthly",
+  "price": 6.99,
+  "cycle": "monthly",
+  "category": "Gaming"
+ },
+ {
+  "name": "GeForce NOW",
+  "url": "https://www.nvidia.com/geforce-now",
+  "plan": "Performance",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Gaming"
+ },
+ {
+  "name": "Discord Nitro",
+  "url": "https://discord.com/nitro",
+  "plan": "Nitro",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Gaming"
+ },
+ {
+  "name": "Roblox Premium",
+  "url": "https://www.roblox.com/premium",
+  "plan": "450",
+  "price": 4.99,
+  "cycle": "monthly",
+  "category": "Gaming"
+ },
+ {
+  "name": "World of Warcraft",
+  "url": "https://worldofwarcraft.blizzard.com",
+  "plan": "Monthly",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Gaming"
+ },
+ {
+  "name": "Final Fantasy XIV",
+  "url": "https://www.finalfantasyxiv.com",
+  "plan": "Standard",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Gaming"
+ },
+ {
+  "name": "Humble Choice",
+  "url": "https://www.humblebundle.com/membership",
+  "plan": "Monthly",
+  "price": 11.99,
+  "cycle": "monthly",
+  "category": "Gaming"
+ },
+ {
+  "name": "Google Play Pass",
+  "url": "https://play.google.com/about/pass",
+  "plan": "Monthly",
+  "price": 5.99,
+  "cycle": "monthly",
+  "category": "Gaming"
+ },
+ {
+  "name": "Adobe Creative Cloud",
+  "url": "https://www.adobe.com/creativecloud.html",
+  "plan": "All Apps",
+  "price": 59.99,
+  "cycle": "monthly",
+  "category": "Design"
+ },
+ {
+  "name": "Adobe Photoshop",
+  "url": "https://www.adobe.com/products/photoshop.html",
+  "plan": "Photography",
+  "price": 19.99,
+  "cycle": "monthly",
+  "category": "Design"
+ },
+ {
+  "name": "Adobe Acrobat",
+  "url": "https://www.adobe.com/acrobat.html",
+  "plan": "Pro",
+  "price": 19.99,
+  "cycle": "monthly",
+  "category": "Design"
+ },
+ {
+  "name": "Figma",
+  "url": "https://www.figma.com",
+  "plan": "Professional",
+  "price": 16.0,
+  "cycle": "monthly",
+  "category": "Design"
+ },
+ {
+  "name": "Canva",
+  "url": "https://www.canva.com",
+  "plan": "Pro",
+  "price": 15.0,
+  "cycle": "monthly",
+  "category": "Design"
+ },
+ {
+  "name": "Framer",
+  "url": "https://www.framer.com",
+  "plan": "Basic",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "Design"
+ },
+ {
+  "name": "Webflow",
+  "url": "https://webflow.com",
+  "plan": "Basic",
+  "price": 18.0,
+  "cycle": "monthly",
+  "category": "Design"
+ },
+ {
+  "name": "Sketch",
+  "url": "https://www.sketch.com",
+  "plan": "Standard",
+  "price": 12.0,
+  "cycle": "monthly",
+  "category": "Design"
+ },
+ {
+  "name": "Procreate Dreams",
+  "url": "https://procreate.com",
+  "plan": "App",
+  "price": 19.99,
+  "cycle": "yearly",
+  "category": "Design"
+ },
+ {
+  "name": "Envato",
+  "url": "https://elements.envato.com",
+  "plan": "Individual",
+  "price": 16.5,
+  "cycle": "monthly",
+  "category": "Design"
+ },
+ {
+  "name": "Shutterstock",
+  "url": "https://www.shutterstock.com",
+  "plan": "Monthly",
+  "price": 29.0,
+  "cycle": "monthly",
+  "category": "Design"
+ },
+ {
+  "name": "Squarespace",
+  "url": "https://www.squarespace.com",
+  "plan": "Personal",
+  "price": 16.0,
+  "cycle": "monthly",
+  "category": "Web"
+ },
+ {
+  "name": "Wix",
+  "url": "https://www.wix.com",
+  "plan": "Light",
+  "price": 17.0,
+  "cycle": "monthly",
+  "category": "Web"
+ },
+ {
+  "name": "Shopify",
+  "url": "https://www.shopify.com",
+  "plan": "Basic",
+  "price": 39.0,
+  "cycle": "monthly",
+  "category": "Web"
+ },
+ {
+  "name": "WordPress.com",
+  "url": "https://wordpress.com",
+  "plan": "Personal",
+  "price": 9.0,
+  "cycle": "monthly",
+  "category": "Web"
+ },
+ {
+  "name": "GoDaddy",
+  "url": "https://www.godaddy.com",
+  "plan": "Domain",
+  "price": 21.99,
+  "cycle": "yearly",
+  "category": "Web"
+ },
+ {
+  "name": "Namecheap",
+  "url": "https://www.namecheap.com",
+  "plan": "Domain",
+  "price": 13.98,
+  "cycle": "yearly",
+  "category": "Web"
+ },
+ {
+  "name": "Cloudflare",
+  "url": "https://www.cloudflare.com",
+  "plan": "Pro",
+  "price": 25.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "Vercel",
+  "url": "https://vercel.com",
+  "plan": "Pro",
+  "price": 20.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "Netlify",
+  "url": "https://www.netlify.com",
+  "plan": "Pro",
+  "price": 19.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "GitHub",
+  "url": "https://github.com",
+  "plan": "Pro",
+  "price": 4.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "GitLab",
+  "url": "https://gitlab.com",
+  "plan": "Premium",
+  "price": 29.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "JetBrains",
+  "url": "https://www.jetbrains.com",
+  "plan": "All Products",
+  "price": 28.9,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "DigitalOcean",
+  "url": "https://www.digitalocean.com",
+  "plan": "Droplet",
+  "price": 6.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "Heroku",
+  "url": "https://www.heroku.com",
+  "plan": "Eco",
+  "price": 5.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "Render",
+  "url": "https://render.com",
+  "plan": "Starter",
+  "price": 7.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "Fly.io",
+  "url": "https://fly.io",
+  "plan": "Usage",
+  "price": 5.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "Supabase",
+  "url": "https://supabase.com",
+  "plan": "Pro",
+  "price": 25.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "Railway",
+  "url": "https://railway.com",
+  "plan": "Hobby",
+  "price": 5.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "AWS",
+  "url": "https://aws.amazon.com",
+  "plan": "Usage",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "Google Cloud",
+  "url": "https://cloud.google.com",
+  "plan": "Usage",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "Postman",
+  "url": "https://www.postman.com",
+  "plan": "Basic",
+  "price": 14.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "Sentry",
+  "url": "https://sentry.io",
+  "plan": "Team",
+  "price": 26.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "Tailscale",
+  "url": "https://tailscale.com",
+  "plan": "Personal Plus",
+  "price": 5.0,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "Setapp",
+  "url": "https://setapp.com",
+  "plan": "Mac",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Developer"
+ },
+ {
+  "name": "LinkedIn Premium",
+  "url": "https://www.linkedin.com/premium",
+  "plan": "Career",
+  "price": 39.99,
+  "cycle": "monthly",
+  "category": "Social"
+ },
+ {
+  "name": "X Premium",
+  "url": "https://x.com/i/premium_sign_up",
+  "plan": "Premium",
+  "price": 8.0,
+  "cycle": "monthly",
+  "category": "Social"
+ },
+ {
+  "name": "Snapchat+",
+  "url": "https://www.snapchat.com/plus",
+  "plan": "Monthly",
+  "price": 3.99,
+  "cycle": "monthly",
+  "category": "Social"
+ },
+ {
+  "name": "Telegram Premium",
+  "url": "https://telegram.org",
+  "plan": "Monthly",
+  "price": 4.99,
+  "cycle": "monthly",
+  "category": "Social"
+ },
+ {
+  "name": "Meta Verified",
+  "url": "https://about.meta.com/technologies/meta-verified",
+  "plan": "Monthly",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Social"
+ },
+ {
+  "name": "Reddit Premium",
+  "url": "https://www.reddit.com/premium",
+  "plan": "Monthly",
+  "price": 5.99,
+  "cycle": "monthly",
+  "category": "Social"
+ },
+ {
+  "name": "Patreon",
+  "url": "https://www.patreon.com",
+  "plan": "Membership",
+  "price": 5.0,
+  "cycle": "monthly",
+  "category": "Social"
+ },
+ {
+  "name": "OnlyFans",
+  "url": "https://onlyfans.com",
+  "plan": "Subscription",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Social"
+ },
+ {
+  "name": "Tinder",
+  "url": "https://tinder.com",
+  "plan": "Gold",
+  "price": 24.99,
+  "cycle": "monthly",
+  "category": "Dating"
+ },
+ {
+  "name": "Bumble",
+  "url": "https://bumble.com",
+  "plan": "Premium",
+  "price": 39.99,
+  "cycle": "monthly",
+  "category": "Dating"
+ },
+ {
+  "name": "Hinge",
+  "url": "https://hinge.co",
+  "plan": "Hinge+",
+  "price": 32.99,
+  "cycle": "monthly",
+  "category": "Dating"
+ },
+ {
+  "name": "Match",
+  "url": "https://www.match.com",
+  "plan": "Standard",
+  "price": 29.99,
+  "cycle": "monthly",
+  "category": "Dating"
+ },
+ {
+  "name": "Peloton",
+  "url": "https://www.onepeloton.com",
+  "plan": "App One",
+  "price": 12.99,
+  "cycle": "monthly",
+  "category": "Fitness"
+ },
+ {
+  "name": "Strava",
+  "url": "https://www.strava.com",
+  "plan": "Subscription",
+  "price": 11.99,
+  "cycle": "monthly",
+  "category": "Fitness"
+ },
+ {
+  "name": "Fitbit Premium",
+  "url": "https://www.fitbit.com/global/us/products/services/premium",
+  "plan": "Monthly",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Fitness"
+ },
+ {
+  "name": "Apple Fitness+",
+  "url": "https://www.apple.com/apple-fitness-plus",
+  "plan": "Monthly",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Fitness"
+ },
+ {
+  "name": "WHOOP",
+  "url": "https://www.whoop.com",
+  "plan": "One",
+  "price": 199.0,
+  "cycle": "yearly",
+  "category": "Fitness"
+ },
+ {
+  "name": "Oura",
+  "url": "https://ouraring.com",
+  "plan": "Membership",
+  "price": 5.99,
+  "cycle": "monthly",
+  "category": "Fitness"
+ },
+ {
+  "name": "MyFitnessPal",
+  "url": "https://www.myfitnesspal.com",
+  "plan": "Premium",
+  "price": 19.99,
+  "cycle": "monthly",
+  "category": "Fitness"
+ },
+ {
+  "name": "Noom",
+  "url": "https://www.noom.com",
+  "plan": "Monthly",
+  "price": 70.0,
+  "cycle": "monthly",
+  "category": "Fitness"
+ },
+ {
+  "name": "Calm",
+  "url": "https://www.calm.com",
+  "plan": "Premium",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Wellness"
+ },
+ {
+  "name": "Headspace",
+  "url": "https://www.headspace.com",
+  "plan": "Monthly",
+  "price": 12.99,
+  "cycle": "monthly",
+  "category": "Wellness"
+ },
+ {
+  "name": "BetterHelp",
+  "url": "https://www.betterhelp.com",
+  "plan": "Weekly therapy",
+  "price": 80.0,
+  "cycle": "weekly",
+  "category": "Wellness"
+ },
+ {
+  "name": "Planet Fitness",
+  "url": "https://www.planetfitness.com",
+  "plan": "Classic",
+  "price": 15.0,
+  "cycle": "monthly",
+  "category": "Fitness"
+ },
+ {
+  "name": "ClassPass",
+  "url": "https://classpass.com",
+  "plan": "Monthly",
+  "price": 49.0,
+  "cycle": "monthly",
+  "category": "Fitness"
+ },
+ {
+  "name": "Duolingo",
+  "url": "https://www.duolingo.com",
+  "plan": "Super",
+  "price": 12.99,
+  "cycle": "monthly",
+  "category": "Education"
+ },
+ {
+  "name": "Babbel",
+  "url": "https://www.babbel.com",
+  "plan": "Monthly",
+  "price": 17.95,
+  "cycle": "monthly",
+  "category": "Education"
+ },
+ {
+  "name": "Rosetta Stone",
+  "url": "https://www.rosettastone.com",
+  "plan": "Monthly",
+  "price": 15.99,
+  "cycle": "monthly",
+  "category": "Education"
+ },
+ {
+  "name": "MasterClass",
+  "url": "https://www.masterclass.com",
+  "plan": "Individual",
+  "price": 120.0,
+  "cycle": "yearly",
+  "category": "Education"
+ },
+ {
+  "name": "Coursera Plus",
+  "url": "https://www.coursera.org/courseraplus",
+  "plan": "Monthly",
+  "price": 59.0,
+  "cycle": "monthly",
+  "category": "Education"
+ },
+ {
+  "name": "Skillshare",
+  "url": "https://www.skillshare.com",
+  "plan": "Annual",
+  "price": 168.0,
+  "cycle": "yearly",
+  "category": "Education"
+ },
+ {
+  "name": "LinkedIn Learning",
+  "url": "https://www.linkedin.com/learning",
+  "plan": "Monthly",
+  "price": 39.99,
+  "cycle": "monthly",
+  "category": "Education"
+ },
+ {
+  "name": "Brilliant",
+  "url": "https://brilliant.org",
+  "plan": "Premium",
+  "price": 24.99,
+  "cycle": "monthly",
+  "category": "Education"
+ },
+ {
+  "name": "Chegg",
+  "url": "https://www.chegg.com",
+  "plan": "Study",
+  "price": 15.95,
+  "cycle": "monthly",
+  "category": "Education"
+ },
+ {
+  "name": "Quizlet",
+  "url": "https://quizlet.com",
+  "plan": "Plus",
+  "price": 7.99,
+  "cycle": "monthly",
+  "category": "Education"
+ },
+ {
+  "name": "Udemy",
+  "url": "https://www.udemy.com",
+  "plan": "Personal Plan",
+  "price": 20.0,
+  "cycle": "monthly",
+  "category": "Education"
+ },
+ {
+  "name": "YNAB",
+  "url": "https://www.ynab.com",
+  "plan": "Monthly",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Finance"
+ },
+ {
+  "name": "Monarch Money",
+  "url": "https://www.monarchmoney.com",
+  "plan": "Monthly",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Finance"
+ },
+ {
+  "name": "Rocket Money",
+  "url": "https://www.rocketmoney.com",
+  "plan": "Premium",
+  "price": 7.0,
+  "cycle": "monthly",
+  "category": "Finance"
+ },
+ {
+  "name": "Copilot Money",
+  "url": "https://copilot.money",
+  "plan": "Monthly",
+  "price": 13.0,
+  "cycle": "monthly",
+  "category": "Finance"
+ },
+ {
+  "name": "TurboTax",
+  "url": "https://turbotax.intuit.com",
+  "plan": "Deluxe",
+  "price": 69.0,
+  "cycle": "yearly",
+  "category": "Finance"
+ },
+ {
+  "name": "QuickBooks",
+  "url": "https://quickbooks.intuit.com",
+  "plan": "Simple Start",
+  "price": 35.0,
+  "cycle": "monthly",
+  "category": "Finance"
+ },
+ {
+  "name": "Robinhood Gold",
+  "url": "https://robinhood.com/gold",
+  "plan": "Monthly",
+  "price": 5.0,
+  "cycle": "monthly",
+  "category": "Finance"
+ },
+ {
+  "name": "Experian",
+  "url": "https://www.experian.com",
+  "plan": "Premium",
+  "price": 24.99,
+  "cycle": "monthly",
+  "category": "Finance"
+ },
+ {
+  "name": "DocuSign",
+  "url": "https://www.docusign.com",
+  "plan": "Personal",
+  "price": 15.0,
+  "cycle": "monthly",
+  "category": "Business"
+ },
+ {
+  "name": "Mailchimp",
+  "url": "https://mailchimp.com",
+  "plan": "Essentials",
+  "price": 13.0,
+  "cycle": "monthly",
+  "category": "Business"
+ },
+ {
+  "name": "HubSpot",
+  "url": "https://www.hubspot.com",
+  "plan": "Starter",
+  "price": 20.0,
+  "cycle": "monthly",
+  "category": "Business"
+ },
+ {
+  "name": "Zapier",
+  "url": "https://zapier.com",
+  "plan": "Professional",
+  "price": 29.99,
+  "cycle": "monthly",
+  "category": "Business"
+ },
+ {
+  "name": "Make",
+  "url": "https://www.make.com",
+  "plan": "Core",
+  "price": 10.59,
+  "cycle": "monthly",
+  "category": "Business"
+ },
+ {
+  "name": "Typeform",
+  "url": "https://www.typeform.com",
+  "plan": "Basic",
+  "price": 29.0,
+  "cycle": "monthly",
+  "category": "Business"
+ },
+ {
+  "name": "SurveyMonkey",
+  "url": "https://www.surveymonkey.com",
+  "plan": "Standard",
+  "price": 39.0,
+  "cycle": "monthly",
+  "category": "Business"
+ },
+ {
+  "name": "Ring Protect",
+  "url": "https://ring.com/protect-plans",
+  "plan": "Basic",
+  "price": 4.99,
+  "cycle": "monthly",
+  "category": "Home"
+ },
+ {
+  "name": "Nest Aware",
+  "url": "https://store.google.com/product/nest_aware",
+  "plan": "Standard",
+  "price": 8.0,
+  "cycle": "monthly",
+  "category": "Home"
+ },
+ {
+  "name": "SimpliSafe",
+  "url": "https://simplisafe.com",
+  "plan": "Standard",
+  "price": 21.99,
+  "cycle": "monthly",
+  "category": "Home"
+ },
+ {
+  "name": "ADT",
+  "url": "https://www.adt.com",
+  "plan": "Monitoring",
+  "price": 45.99,
+  "cycle": "monthly",
+  "category": "Home"
+ },
+ {
+  "name": "Arlo Secure",
+  "url": "https://www.arlo.com",
+  "plan": "Single camera",
+  "price": 4.99,
+  "cycle": "monthly",
+  "category": "Home"
+ },
+ {
+  "name": "Tesla Premium Connectivity",
+  "url": "https://www.tesla.com/support/connectivity",
+  "plan": "Monthly",
+  "price": 9.99,
+  "cycle": "monthly",
+  "category": "Auto"
+ },
+ {
+  "name": "SiriusXM Car",
+  "url": "https://www.siriusxm.com",
+  "plan": "Music & Entertainment",
+  "price": 10.99,
+  "cycle": "monthly",
+  "category": "Auto"
+ },
+ {
+  "name": "OnStar",
+  "url": "https://www.onstar.com",
+  "plan": "Basics",
+  "price": 14.99,
+  "cycle": "monthly",
+  "category": "Auto"
+ },
+ {
+  "name": "Chewy Autoship",
+  "url": "https://www.chewy.com",
+  "plan": "Autoship",
+  "price": 30.0,
+  "cycle": "monthly",
+  "category": "Pets"
+ },
+ {
+  "name": "BarkBox",
+  "url": "https://www.barkbox.com",
+  "plan": "Monthly",
+  "price": 35.0,
+  "cycle": "monthly",
+  "category": "Pets"
+ },
+ {
+  "name": "Dollar Shave Club",
+  "url": "https://www.dollarshaveclub.com",
+  "plan": "Starter",
+  "price": 10.0,
+  "cycle": "monthly",
+  "category": "Personal care"
+ },
+ {
+  "name": "Ipsy",
+  "url": "https://www.ipsy.com",
+  "plan": "Glam Bag",
+  "price": 14.0,
+  "cycle": "monthly",
+  "category": "Personal care"
+ },
+ {
+  "name": "FabFitFun",
+  "url": "https://fabfitfun.com",
+  "plan": "Seasonal",
+  "price": 59.99,
+  "cycle": "yearly",
+  "category": "Personal care"
+ },
+ {
+  "name": "Verizon",
+  "url": "https://www.verizon.com",
+  "plan": "Unlimited",
+  "price": 65.0,
+  "cycle": "monthly",
+  "category": "Phone & internet"
+ },
+ {
+  "name": "AT&T",
+  "url": "https://www.att.com",
+  "plan": "Unlimited",
+  "price": 65.99,
+  "cycle": "monthly",
+  "category": "Phone & internet"
+ },
+ {
+  "name": "T-Mobile",
+  "url": "https://www.t-mobile.com",
+  "plan": "Essentials",
+  "price": 60.0,
+  "cycle": "monthly",
+  "category": "Phone & internet"
+ },
+ {
+  "name": "Mint Mobile",
+  "url": "https://www.mintmobile.com",
+  "plan": "Unlimited",
+  "price": 30.0,
+  "cycle": "monthly",
+  "category": "Phone & internet"
+ },
+ {
+  "name": "Google Fi",
+  "url": "https://fi.google.com",
+  "plan": "Simply Unlimited",
+  "price": 50.0,
+  "cycle": "monthly",
+  "category": "Phone & internet"
+ },
+ {
+  "name": "Xfinity",
+  "url": "https://www.xfinity.com",
+  "plan": "Internet",
+  "price": 55.0,
+  "cycle": "monthly",
+  "category": "Phone & internet"
+ },
+ {
+  "name": "Spectrum",
+  "url": "https://www.spectrum.com",
+  "plan": "Internet",
+  "price": 49.99,
+  "cycle": "monthly",
+  "category": "Phone & internet"
+ },
+ {
+  "name": "Starlink",
+  "url": "https://www.starlink.com",
+  "plan": "Residential",
+  "price": 120.0,
+  "cycle": "monthly",
+  "category": "Phone & internet"
+ },
+ {
+  "name": "Google Fiber",
+  "url": "https://fiber.google.com",
+  "plan": "1 Gig",
+  "price": 70.0,
+  "cycle": "monthly",
+  "category": "Phone & internet"
+ }
+]

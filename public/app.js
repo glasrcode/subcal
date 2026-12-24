@@ -1,27 +1,10 @@
 (() => {
-  const STORE = "subcal.v1";
   const SESSION_URL = "https://app.devin.ai/sessions/64500b4922954b10bd6dcbb34c6e99e7";
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const DOW = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 
-  const PRESETS = [
-    { name: "ChatGPT", plan: "Plus", price: 20, url: "https://chatgpt.com", ai: true },
-    { name: "Claude", plan: "Pro", price: 20, url: "https://claude.ai", ai: true },
-    { name: "Gemini", plan: "Google AI Pro", price: 19.99, url: "https://gemini.google.com", ai: true },
-    { name: "Perplexity", plan: "Pro", price: 20, url: "https://www.perplexity.ai", ai: true },
-    { name: "Grok", plan: "SuperGrok", price: 30, url: "https://grok.com", ai: true },
-    { name: "Cursor", plan: "Pro", price: 20, url: "https://cursor.com", ai: true },
-    { name: "GitHub Copilot", plan: "Pro", price: 10, url: "https://github.com/features/copilot", ai: true },
-    { name: "Midjourney", plan: "Basic", price: 10, url: "https://www.midjourney.com", ai: true },
-    { name: "Spotify", plan: "Premium", price: 12.99, url: "https://open.spotify.com" },
-    { name: "Netflix", plan: "Standard", price: 17.99, url: "https://www.netflix.com" },
-    { name: "YouTube Premium", plan: "Individual", price: 13.99, url: "https://www.youtube.com" },
-    { name: "Notion", plan: "Plus", price: 12, url: "https://www.notion.so" },
-    { name: "Figma", plan: "Professional", price: 16, url: "https://www.figma.com" },
-    { name: "Dropbox", plan: "Plus", price: 11.99, url: "https://www.dropbox.com" },
-    { name: "iCloud+", plan: "50 GB", price: 0.99, url: "https://www.icloud.com" },
-  ];
-  const AI_HOSTS = new Set(PRESETS.filter(p => p.ai).map(p => host(p.url)));
+  const AI_PRESETS = ["ChatGPT", "Claude", "Gemini", "Perplexity", "Grok", "Microsoft Copilot", "Cursor", "GitHub Copilot", "Midjourney"];
+  let CATALOG = [];
 
   // ---------- utils ----------
   const $ = (s, el = document) => el.querySelector(s);
@@ -40,21 +23,24 @@
   const perMonth = s => s.cycle === "yearly" ? s.price / 12 : s.cycle === "weekly" ? s.price * 52 / 12 : s.price;
 
   // ---------- state ----------
-  function seed() {
-    const t = today(), y = t.getFullYear(), m = t.getMonth();
-    const on = d => iso(new Date(y, m - 2, d));
-    const pick = n => PRESETS.find(p => p.name === n);
-    const mk = (n, d, extra = {}) => ({ id: uid(), cycle: "monthly", ...pick(n), start: on(d), ...extra });
-    return [
-      mk("ChatGPT", 3), mk("Claude", 9), mk("Gemini", 14), mk("Cursor", 14),
-      mk("Spotify", 18), mk("Figma", 21), mk("Notion", 2, { cycle: "yearly", price: 96, start: iso(new Date(y, m + 1, 2)) }),
-      mk("Netflix", 28), mk("Perplexity", 25),
-    ].map(({ ai, ...s }) => s);
+  let subs = [], version = -1, connect = {}, seenIds = null;
+  async function api(method, path, body) {
+    const r = await fetch(path, { method, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || j.detail || `Request failed (${r.status})`);
+    return j;
   }
-  let subs;
-  try { subs = JSON.parse(localStorage.getItem(STORE)); } catch { subs = null; }
-  if (!Array.isArray(subs)) { subs = seed(); save(); }
-  function save() { localStorage.setItem(STORE, JSON.stringify(subs)); }
+  async function refresh(force) {
+    let st;
+    try { st = await api("GET", `/api/state?since=${force ? -1 : version}`); } catch { return; }
+    if (!st.changed) return;
+    version = st.version; connect = st.connect || {};
+    const fresh = seenIds ? st.subs.filter(x => !seenIds.has(x.id) && x.added_by !== "You") : [];
+    subs = st.subs; seenIds = new Set(subs.map(x => x.id));
+    render();
+    if (fresh.length) toast(fresh.length === 1 ? `${fresh[0].added_by} added ${fresh[0].name}` : `${fresh[0].added_by} added ${fresh.length} subscriptions`);
+    if (!sheet.hidden && sheet.dataset.kind === "connect") openConnect();
+  }
 
   const T = today();
   let view = { y: T.getFullYear(), m: T.getMonth() };
@@ -181,14 +167,37 @@
     $("#upList").innerHTML = items.length ? items.map(x => `
       <li class="row" data-date="${iso(x.date)}" tabindex="0">
         ${logo(x.sub, "lg")}
-        <div><div class="name">${esc(x.sub.name)}</div><div class="sub">${relDay(x.date)}</div></div>
+        <div><div class="name">${esc(x.sub.name)}${aiChip(x.sub)}</div><div class="sub">${relDay(x.date)}</div></div>
         <div class="price">${money(x.sub.price)}${x.sub.cycle !== "monthly" ? `<small>${x.sub.cycle === "yearly" ? "per year" : "per week"}</small>` : ""}</div>
       </li>`).join("") : `<li class="empty">Nothing else due this month</li>`;
+  }
+
+  function aiChip(sub) {
+    return sub.added_by && sub.added_by !== "You" ? ` <span class="chip" title="Added by ${esc(sub.added_by)}">${sparkle}${esc(sub.added_by)}</span>` : "";
+  }
+  const sparkle = `<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg>`;
+
+  function renderReview() {
+    const pending = subs.filter(x => !x.reviewed);
+    const el = $("#review");
+    if (!pending.length) { el.hidden = true; el.innerHTML = ""; return; }
+    const who = [...new Set(pending.map(x => x.added_by))];
+    el.hidden = false;
+    el.innerHTML = `<div class="review-head"><div><b>${esc(who.join(", "))} found ${pending.length} subscription${pending.length > 1 ? "s" : ""}</b>
+        <span>Keep the ones you pay for</span></div>
+        ${pending.length > 1 ? `<button class="pill" data-keepall>Keep all</button>` : ""}</div>
+      ${pending.map(x => `<div class="review-row">
+        ${logo(x, "lg")}
+        <div class="rv-text"><div class="name">${esc(x.name)}${aiChip(x)}</div><div class="sub">${money(x.price)} ${x.cycle === "monthly" ? "/mo" : x.cycle === "yearly" ? "/yr" : "/wk"} · next ${x.next_billing_date ? relDay(parseISO(x.next_billing_date)) : "—"}</div></div>
+        <div class="rv-actions"><button class="icon-btn small" data-reject="${x.id}" aria-label="Remove ${esc(x.name)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="icon-btn small keep" data-keep="${x.id}" aria-label="Keep ${esc(x.name)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button></div>
+      </div>`).join("")}`;
   }
 
   function render() {
     stack.innerHTML = renderPage(view.y, view.m);
     renderHeader();
+    renderReview();
     renderList();
   }
 
@@ -244,7 +253,8 @@
 
   // ---------- sheet ----------
   const sheet = $("#sheet"), scrim = $("#scrim"), body = $("#sheetBody");
-  function openSheet(html) {
+  function openSheet(html, kind = "") {
+    sheet.dataset.kind = kind;
     body.innerHTML = html;
     sheet.hidden = false; scrim.hidden = false;
     requestAnimationFrame(() => { sheet.classList.add("show"); scrim.classList.add("show"); });
@@ -270,9 +280,10 @@
       return `<div class="due-card">
         <div class="due-top">
           ${logo(x.sub, "xl")}
-          <div><div class="name">${esc(x.sub.name)}</div><div class="sub">${esc([x.sub.plan, cycleLabel(x.sub.cycle)].filter(Boolean).join(" · "))}${h ? ` · ${esc(h)}` : ""}</div></div>
+          <div><div class="name">${esc(x.sub.name)}${aiChip(x.sub)}</div><div class="sub">${esc([x.sub.plan, cycleLabel(x.sub.cycle)].filter(Boolean).join(" · "))}${h ? ` · ${esc(h)}` : ""}</div></div>
           <div class="price">${money(x.sub.price)}<small>${x.sub.cycle === "yearly" ? "per year" : x.sub.cycle === "weekly" ? "per week" : "per month"}</small></div>
         </div>
+        ${x.sub.notes ? `<div class="due-notes">${esc(x.sub.notes)}</div>` : ""}
         <div class="due-actions">
           ${x.sub.url ? `<a class="btn primary" href="${esc(x.sub.url)}" target="_blank" rel="noopener noreferrer">Open ${esc(x.sub.name)}
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>` : ""}
@@ -292,16 +303,29 @@
         Add subscription on this day</button>`);
   }
 
+  function catalogHits(q) {
+    const n = q.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (!n) return [];
+    const hits = CATALOG.filter(c => (c.name + c.plan + c.category + host(c.url)).toLowerCase().replace(/[^a-z0-9]/g, "").includes(n));
+    return hits.sort((a, b) => (b.name.toLowerCase().replace(/[^a-z0-9]/g, "").startsWith(n)) - (a.name.toLowerCase().replace(/[^a-z0-9]/g, "").startsWith(n))).slice(0, 8);
+  }
+
   function openForm(sub, dateStr) {
     const isNew = !sub;
-    const s = sub || { id: uid(), name: "", plan: "", price: "", cycle: "monthly", start: dateStr || iso(T), url: "" };
+    const s = sub || { name: "", plan: "", price: "", cycle: "monthly", start: dateStr || iso(T), url: "", category: "", notes: "" };
+    const presets = AI_PRESETS.map(n => CATALOG.find(c => c.name === n)).filter(Boolean);
+    const cats = [...new Set(CATALOG.map(c => c.category))].sort();
     openSheet(`
       <div class="sheet-head"><div><h3>${isNew ? "Add subscription" : "Edit subscription"}</h3>
-      <div class="meta">${isNew ? "Pick a preset or fill in your own" : esc(s.name)}</div></div></div>
-      ${isNew ? `<div class="presets-label">AI assistants &amp; popular apps</div>
-      <div class="presets">${PRESETS.map((p, i) => `<button type="button" class="preset" data-preset="${i}">${logo(p, "lg")}<span>${esc(p.name)}</span></button>`).join("")}</div>` : ""}
+      <div class="meta">${isNew ? `Search ${CATALOG.length} services or add your own` : `Added by ${esc(s.added_by || "You")}`}</div></div></div>
+      ${isNew ? `<div class="search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="catSearch" placeholder="Netflix, Xbox, NordVPN, gym…" autocomplete="off" aria-label="Search services">
+        <div class="results" id="catResults" hidden></div></div>
+      <div class="presets-label">AI assistants</div>
+      <div class="presets">${presets.map(p => `<button type="button" class="preset" data-pick="${esc(p.name)}">${logo(p, "lg")}<span>${esc(p.name.replace("Microsoft ", ""))}</span></button>`).join("")}</div>` : ""}
       <form class="form" id="subForm" autocomplete="off">
-        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required value="${esc(s.name)}" placeholder="e.g. ChatGPT"></div>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required value="${esc(s.name)}" placeholder="Any service, e.g. Local gym"></div>
         <div class="grid2">
           <div class="field"><label for="f-price">Price (USD)</label><input id="f-price" name="price" type="number" step="0.01" min="0" required value="${esc(s.price)}" placeholder="20.00" inputmode="decimal"></div>
           <div class="field"><label for="f-cycle">Billing</label><select id="f-cycle" name="cycle">
@@ -311,41 +335,68 @@
           <div class="field"><label for="f-start">Billing date</label><input id="f-start" name="start" type="date" required value="${esc(s.start)}"></div>
           <div class="field"><label for="f-plan">Plan</label><input id="f-plan" name="plan" value="${esc(s.plan)}" placeholder="e.g. Pro"></div>
         </div>
-        <div class="field"><label for="f-url">Website or app link</label><input id="f-url" name="url" value="${esc(s.url)}" placeholder="chatgpt.com" inputmode="url"></div>
+        <div class="grid2">
+          <div class="field"><label for="f-url">Website or app link</label><input id="f-url" name="url" value="${esc(s.url)}" placeholder="example.com" inputmode="url"></div>
+          <div class="field"><label for="f-cat">Category</label><select id="f-cat" name="category"><option value="">Other</option>
+            ${cats.map(c => `<option ${s.category === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+        </div>
+        <div class="field"><label for="f-notes">Notes</label><input id="f-notes" name="notes" value="${esc(s.notes)}" placeholder="Optional"></div>
         <div class="form-actions">
           ${isNew ? `<button type="button" class="btn ghost" data-close>Cancel</button>` : `<button type="button" class="btn danger" data-delete="${s.id}">Delete</button>`}
           <button type="submit" class="btn primary">${isNew ? "Add" : "Save"}</button>
         </div>
-      </form>`);
+      </form>`, "form");
     const form = $("#subForm");
-    body.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
-      const p = PRESETS[b.dataset.preset];
-      body.querySelectorAll(".preset").forEach(x => x.classList.toggle("on", x === b));
-      form.name.value = p.name; form.price.value = p.price; form.plan.value = p.plan; form.url.value = p.url; form.cycle.value = "monthly";
-    });
-    form.onsubmit = e => {
+    const fill = p => {
+      form.name.value = p.name; form.price.value = p.price; form.plan.value = p.plan; form.url.value = p.url; form.cycle.value = p.cycle;
+      form.category.value = p.category;
+      body.querySelectorAll(".preset").forEach(x => x.classList.toggle("on", x.dataset.pick === p.name));
+    };
+    body.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => fill(CATALOG.find(c => c.name === b.dataset.pick)));
+    const search = $("#catSearch"), results = $("#catResults");
+    if (search) {
+      const show = () => {
+        const q = search.value.trim();
+        const hits = catalogHits(q);
+        results.hidden = !q;
+        results.innerHTML = hits.map(c => `<button type="button" class="result" data-hit="${esc(c.name)}">${logo(c)}<span><b>${esc(c.name)}</b><small>${esc(c.plan)} · ${esc(c.category)}</small></span><em>${money(c.price)}</em></button>`).join("")
+          + `<button type="button" class="result custom" data-custom><span class="logo" style="background:#f1f1f3;color:#55555b">+</span><span><b>Add "${esc(q)}" as custom</b><small>Set your own price and link</small></span></button>`;
+      };
+      search.oninput = show;
+      search.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); results.querySelector(".result")?.click(); } };
+      results.onclick = e => {
+        const r = e.target.closest(".result"); if (!r) return;
+        if (r.dataset.hit) fill(CATALOG.find(c => c.name === r.dataset.hit));
+        else { form.reset(); form.start.value = s.start; form.name.value = search.value.trim(); form.price.focus(); }
+        results.hidden = true; search.value = "";
+        if (r.dataset.hit) form.start.focus();
+      };
+      setTimeout(() => search.focus(), 320);
+    }
+    form.onsubmit = async e => {
       e.preventDefault();
-      const f = new FormData(form);
-      const rec = { id: s.id, name: f.get("name").trim(), plan: f.get("plan").trim(), price: Math.round(parseFloat(f.get("price")) * 100) / 100,
-        cycle: f.get("cycle"), start: f.get("start"), url: normUrl(f.get("url")) };
-      const idx = subs.findIndex(x => x.id === s.id);
-      if (idx >= 0) subs[idx] = rec; else subs.push(rec);
-      save();
-      const nd = nextDue(rec) || parseISO(rec.start);
-      view = { y: nd.getFullYear(), m: nd.getMonth() };
-      render();
-      closeSheet();
-      toast(`${rec.name} ${isNew ? "added" : "saved"} · next charge ${MONTHS[nd.getMonth()].slice(0, 3)} ${nd.getDate()}`);
+      const f = Object.fromEntries(new FormData(form));
+      f.url = normUrl(f.url);
+      try {
+        const rec = isNew ? await api("POST", "/api/subs", f) : await api("PUT", `/api/subs/${s.id}`, { ...f, reviewed: true });
+        await refresh(true);
+        const nd = rec.next_billing_date ? parseISO(rec.next_billing_date) : parseISO(rec.start);
+        view = { y: nd.getFullYear(), m: nd.getMonth() };
+        render();
+        closeSheet();
+        toast(`${rec.name} ${isNew ? "added" : "saved"} · next charge ${MONTHS[nd.getMonth()].slice(0, 3)} ${nd.getDate()}`);
+      } catch (err) { toast(err.message); }
     };
   }
 
   function openInfo() {
     const monthly = subs.reduce((a, s) => a + perMonth(s), 0);
-    const ai = subs.filter(s => AI_HOSTS.has(host(s.url)));
+    const ai = subs.filter(s => s.category === "AI");
     const aiMonthly = ai.reduce((a, s) => a + perMonth(s), 0);
     const priciest = [...subs].sort((a, b) => perMonth(b) - perMonth(a))[0];
+    const byAI = subs.filter(s => s.added_by !== "You").length;
     openSheet(`
-      <div class="sheet-head"><div><h3>Summary</h3><div class="meta">${subs.length} active subscription${subs.length === 1 ? "" : "s"}</div></div></div>
+      <div class="sheet-head"><div><h3>Summary</h3><div class="meta">${subs.length} subscription${subs.length === 1 ? "" : "s"}${byAI ? ` · ${byAI} found by AI` : ""}</div></div></div>
       <div class="stats">
         <div class="stat"><b>${money(monthly)}</b><span>Per month</span></div>
         <div class="stat"><b>${money(monthly * 12)}</b><span>Per year</span></div>
@@ -356,9 +407,66 @@
         <button class="btn primary block" id="icsBtn">Add all to my calendar (.ics)</button>
         <button class="btn ghost block" id="resetBtn">Reset to demo data</button>
       </div>
-      <p class="footnote">Subscriptions are saved in this browser. The .ics file adds recurring billing reminders to Google, Apple or Outlook Calendar.<br><a href="${SESSION_URL}" target="_blank" rel="noopener">Request changes</a></p>`);
+      <p class="footnote">The .ics file adds recurring billing reminders to Google, Apple or Outlook Calendar.<br><a href="${SESSION_URL}" target="_blank" rel="noopener">Request changes</a></p>`, "info");
     $("#icsBtn").onclick = exportICS;
-    $("#resetBtn").onclick = () => { if (confirm("Replace your subscriptions with the demo set?")) { subs = seed(); save(); view = { y: T.getFullYear(), m: T.getMonth() }; render(); closeSheet(); } };
+    $("#resetBtn").onclick = async () => {
+      if (!confirm("Replace all subscriptions with the demo set?")) return;
+      await api("POST", "/api/reset"); seenIds = null; view = { y: T.getFullYear(), m: T.getMonth() }; await refresh(true); closeSheet();
+    };
+  }
+
+  function copyBtn(value, label = "Copy") {
+    return `<button class="btn ghost copy" data-copy="${esc(value)}">${label}</button>`;
+  }
+
+  let connectTab = "claude";
+  function openConnect() {
+    const c = connect, live = !!c.public_url;
+    const url = c.mcp_url || "(not available yet)";
+    const prompt = "Find every subscription I pay for (check my emails, receipts and our past chats if you can) and add any that are missing to my Subscriptions calendar. Use search_catalog for typical prices and set added_by to your name.";
+    const tabs = { claude: "Claude", chatgpt: "ChatGPT", gemini: "Gemini", other: "Other / API" };
+    const step = (n, html) => `<li><span class="n">${n}</span><div>${html}</div></li>`;
+    const guides = {
+      claude: [
+        step(1, "Open <b>claude.ai</b> or the Claude app → <b>Settings → Connectors</b>."),
+        step(2, "Click <b>Add custom connector</b>, name it <b>Subscriptions</b> and paste the connector URL above."),
+        step(3, "In a chat, turn on the connector from the tools menu, then send the prompt below."),
+      ],
+      chatgpt: [
+        step(1, "In ChatGPT open <b>Settings → Apps &amp; Connectors → Advanced settings</b> and turn on <b>Developer mode</b>."),
+        step(2, "Click <b>Create</b>, name it <b>Subscriptions</b>, paste the connector URL above as the MCP server URL and choose <b>No authentication</b>."),
+        step(3, "Start a chat, pick the Subscriptions connector under <b>+ → Developer mode</b>, then send the prompt below."),
+        `<li class="alt"><div><b>Custom GPT instead?</b> In the GPT editor go to <b>Configure → Actions → Import from URL</b> and paste
+          <div class="code">${esc(c.openapi_url || "")}</div>Authentication: <b>API key</b>, type <b>Bearer</b>, key: ${copyBtn(c.api_key || "", "Copy API key")}</div></li>`,
+      ],
+      gemini: [
+        step(1, "Install <b>Gemini CLI</b> (<code>npm i -g @google/gemini-cli</code>)."),
+        step(2, `Add this to <code>~/.gemini/settings.json</code>:<div class="code">${esc(JSON.stringify({ mcpServers: { subscriptions: { httpUrl: url } } }, null, 2))}</div>
+          ${copyBtn(JSON.stringify({ mcpServers: { subscriptions: { httpUrl: url } } }, null, 2), "Copy config")}`),
+        step(3, "Run <code>gemini</code>, check <code>/mcp</code> lists <b>subscriptions</b>, then send the prompt below."),
+        `<li class="alt"><div>The Gemini web app doesn't accept custom connectors yet; Gemini CLI and the Gemini API (function calling with the REST API) do.</div></li>`,
+      ],
+      other: [
+        step(1, `Any MCP client: use the connector URL above (Streamable HTTP).`),
+        step(2, `REST API: <div class="code">${esc(c.rest_base || "")}/subscriptions</div> with header <code>Authorization: Bearer &lt;key&gt;</code>. OpenAPI spec: <div class="code">${esc(c.openapi_url || "")}</div>`),
+        step(3, `API key: ${copyBtn(c.api_key || "", "Copy API key")}`),
+      ],
+    };
+    openSheet(`
+      <div class="sheet-head"><div><h3>Connect your AI</h3>
+        <div class="meta"><span class="dot ${live ? "on" : ""}"></span>${live ? "Online · ChatGPT, Claude and Gemini can add subscriptions they find" : "Not reachable from the internet yet"}</div></div></div>
+      <div class="field"><label>Connector URL (MCP)</label>
+        <div class="copy-row"><div class="code one">${esc(url)}</div>${live ? copyBtn(url) : ""}</div>
+        <p class="hint">This URL contains your private key. Anyone with it can edit your subscriptions.</p></div>
+      <div class="tabs" role="tablist">${Object.entries(tabs).map(([k, v]) => `<button role="tab" class="tab ${k === connectTab ? "on" : ""}" data-tab="${k}">${v}</button>`).join("")}</div>
+      <ol class="steps">${guides[connectTab].join("")}</ol>
+      <div class="field"><label>Prompt to send</label><div class="code">${esc(prompt)}</div>${copyBtn(prompt, "Copy prompt")}</div>
+      <button class="btn ghost block" id="rotateBtn" style="margin-top:14px">Reset key (disconnects every AI)</button>`, "connect");
+    body.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { connectTab = b.dataset.tab; openConnect(); });
+    $("#rotateBtn").onclick = async () => {
+      if (!confirm("Reset the key? Every connected AI will need the new URL.")) return;
+      connect = await api("POST", "/api/rotate-key"); openConnect(); toast("Key reset");
+    };
   }
 
   function exportICS() {
@@ -392,7 +500,24 @@
   stack.addEventListener("click", e => { const c = e.target.closest(".cell"); if (c) openDay(c.dataset.date); });
   $("#upList").addEventListener("click", e => { const r = e.target.closest(".row"); if (r) openDay(r.dataset.date); });
   $("#upList").addEventListener("keydown", e => { const r = e.target.closest(".row"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDay(r.dataset.date); } });
-  body.addEventListener("click", e => {
+  $("#review").addEventListener("click", async e => {
+    const t = e.target.closest("[data-keep],[data-reject],[data-keepall]"); if (!t) return;
+    try {
+      if (t.dataset.keep) await api("PUT", `/api/subs/${t.dataset.keep}`, { reviewed: true });
+      else if (t.dataset.reject) { const s = subs.find(x => x.id === t.dataset.reject); await api("DELETE", `/api/subs/${t.dataset.reject}`); toast(`${s ? s.name : "Subscription"} removed`); }
+      else for (const s of subs.filter(x => !x.reviewed)) await api("PUT", `/api/subs/${s.id}`, { reviewed: true });
+      await refresh(true);
+    } catch (err) { toast(err.message); }
+  });
+  body.addEventListener("click", async e => {
+    const cp = e.target.closest("[data-copy]");
+    if (cp) {
+      try { await navigator.clipboard.writeText(cp.dataset.copy); } catch {
+        const ta = document.createElement("textarea"); ta.value = cp.dataset.copy; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      }
+      const old = cp.textContent; cp.textContent = "Copied"; setTimeout(() => cp.textContent = old, 1200);
+      return;
+    }
     const t = e.target.closest("[data-edit],[data-add],[data-close],[data-delete]");
     if (!t) return;
     if (t.dataset.edit) openForm(subs.find(s => s.id === t.dataset.edit));
@@ -400,12 +525,19 @@
     else if ("close" in t.dataset) closeSheet();
     else if (t.dataset.delete) {
       const s = subs.find(x => x.id === t.dataset.delete);
-      if (s && confirm(`Delete ${s.name}?`)) { subs = subs.filter(x => x !== s); save(); render(); closeSheet(); toast(`${s.name} deleted`); }
+      if (s && confirm(`Delete ${s.name}?`)) {
+        try { await api("DELETE", `/api/subs/${s.id}`); await refresh(true); closeSheet(); toast(`${s.name} deleted`); } catch (err) { toast(err.message); }
+      }
     }
   });
   $("#addBtn").onclick = () => openForm(null);
   $("#infoBtn").onclick = openInfo;
+  $("#connectBtn").onclick = openConnect;
   $("#sortBtn").onclick = () => { sortMode = { date: "price", price: "name", name: "date" }[sortMode]; renderList(); };
 
   render();
+  refresh(true);
+  api("GET", "/api/catalog").then(c => { CATALOG = c; }).catch(() => {});
+  setInterval(() => { if (!document.hidden) refresh(); }, 4000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 })();
