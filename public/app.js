@@ -1,5 +1,4 @@
 (() => {
-  const SESSION_URL = "https://app.devin.ai/sessions/64500b4922954b10bd6dcbb34c6e99e7";
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const DOW = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 
@@ -23,18 +22,20 @@
   const perMonth = s => s.cycle === "yearly" ? s.price / 12 : s.cycle === "weekly" ? s.price * 52 / 12 : s.price;
 
   // ---------- state ----------
-  let subs = [], version = -1, connect = {}, seenIds = null;
+  const TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } })();
+  let subs = [], version = -1, connect = {}, seenIds = null, loaded = false;
   async function api(method, path, body) {
     const r = await fetch(path, { method, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
     const j = await r.json().catch(() => ({}));
+    if (r.status === 401 && j.error === "auth") { showAuth(false); throw new Error("Please log in"); }
     if (!r.ok) throw new Error(j.error || j.detail || `Request failed (${r.status})`);
     return j;
   }
   async function refresh(force) {
     let st;
-    try { st = await api("GET", `/api/state?since=${force ? -1 : version}`); } catch { return; }
+    try { st = await api("GET", `/api/state?since=${force ? -1 : version}&tz=${encodeURIComponent(TZ)}`); } catch { return; }
     if (!st.changed) return;
-    version = st.version; connect = st.connect || {};
+    version = st.version; connect = st.connect || {}; loaded = true;
     const fresh = seenIds ? st.subs.filter(x => !seenIds.has(x.id) && x.added_by !== "You") : [];
     subs = st.subs; seenIds = new Set(subs.map(x => x.id));
     render();
@@ -180,6 +181,13 @@
   function renderReview() {
     const pending = subs.filter(x => !x.reviewed);
     const el = $("#review");
+    if (!subs.length && loaded) {
+      el.hidden = false;
+      el.innerHTML = `<div class="review-head"><div><b>Your calendar is empty</b>
+        <span>Connect ChatGPT, Claude or Gemini and they'll find your subscriptions, or add them yourself.</span></div></div>
+        <div class="empty-actions"><button class="btn primary" data-connect>Connect your AI</button><button class="btn ghost" data-addnew>Add one</button></div>`;
+      return;
+    }
     if (!pending.length) { el.hidden = true; el.innerHTML = ""; return; }
     const who = [...new Set(pending.map(x => x.added_by))];
     el.hidden = false;
@@ -405,14 +413,16 @@
       </div>
       <div class="stack-actions">
         <button class="btn primary block" id="icsBtn">Add all to my calendar (.ics)</button>
-        <button class="btn ghost block" id="resetBtn">Reset to demo data</button>
+        <button class="btn ghost block" id="logoutBtn">Log out</button>
+        <button class="btn danger block" id="clearBtn">Delete all subscriptions</button>
       </div>
-      <p class="footnote">The .ics file adds recurring billing reminders to Google, Apple or Outlook Calendar.<br><a href="${SESSION_URL}" target="_blank" rel="noopener">Request changes</a></p>`, "info");
+      <p class="footnote">The .ics file adds recurring billing reminders to Google, Apple or Outlook Calendar.</p>`, "info");
     $("#icsBtn").onclick = exportICS;
-    $("#resetBtn").onclick = async () => {
-      if (!confirm("Replace all subscriptions with the demo set?")) return;
-      await api("POST", "/api/reset"); seenIds = null; view = { y: T.getFullYear(), m: T.getMonth() }; await refresh(true); closeSheet();
+    $("#clearBtn").onclick = async () => {
+      if (!confirm("Delete every subscription on your calendar?")) return;
+      try { await api("POST", "/api/clear"); seenIds = null; await refresh(true); closeSheet(); toast("All subscriptions deleted"); } catch (err) { toast(err.message); }
     };
+    $("#logoutBtn").onclick = async () => { await api("POST", "/api/auth/logout").catch(() => {}); closeSheet(); showAuth(false); };
   }
 
   function copyBtn(value, label = "Copy") {
@@ -501,6 +511,8 @@
   $("#upList").addEventListener("click", e => { const r = e.target.closest(".row"); if (r) openDay(r.dataset.date); });
   $("#upList").addEventListener("keydown", e => { const r = e.target.closest(".row"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDay(r.dataset.date); } });
   $("#review").addEventListener("click", async e => {
+    if (e.target.closest("[data-connect]")) return openConnect();
+    if (e.target.closest("[data-addnew]")) return openForm(null);
     const t = e.target.closest("[data-keep],[data-reject],[data-keepall]"); if (!t) return;
     try {
       if (t.dataset.keep) await api("PUT", `/api/subs/${t.dataset.keep}`, { reviewed: true });
@@ -535,9 +547,44 @@
   $("#connectBtn").onclick = openConnect;
   $("#sortBtn").onclick = () => { sortMode = { date: "price", price: "name", name: "date" }[sortMode]; renderList(); };
 
+  // ---------- passcode ----------
+  const authEl = $("#auth");
+  let started = false;
+  function showAuth(setup) {
+    authEl.hidden = false;
+    authEl.innerHTML = `<form class="auth-card" id="authForm" autocomplete="on">
+      <img src="icon.svg" alt="" width="56" height="56">
+      <h2>${setup ? "Create a passcode" : "Welcome back"}</h2>
+      <p>${setup ? "You'll use it to open your subscriptions on any device. Pick something only you know." : "Enter your passcode to open your subscriptions."}</p>
+      <input type="text" name="username" value="subscriptions" autocomplete="username" hidden>
+      <input id="passcode" name="passcode" type="password" required minlength="4" placeholder="Passcode" autocomplete="${setup ? "new-password" : "current-password"}">
+      ${setup ? `<input id="passcode2" type="password" required minlength="4" placeholder="Repeat passcode" autocomplete="new-password">` : ""}
+      <div class="auth-error" id="authError" role="alert"></div>
+      <button class="btn primary block" type="submit">${setup ? "Create and open" : "Open"}</button>
+    </form>`;
+    const form = $("#authForm"), errEl = $("#authError");
+    setTimeout(() => $("#passcode").focus(), 50);
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const pass = $("#passcode").value;
+      if (setup && pass !== $("#passcode2").value) { errEl.textContent = "Passcodes don't match"; return; }
+      const r = await fetch(setup ? "/api/auth/setup" : "/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ passcode: pass }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 409 && setup) return showAuth(false);
+      if (!r.ok) { errEl.textContent = j.error || "Something went wrong"; return; }
+      authEl.hidden = true; authEl.innerHTML = "";
+      start();
+    };
+  }
+  function start() {
+    version = -1; seenIds = null;
+    refresh(true);
+    api("GET", "/api/catalog").then(c => { CATALOG = c; }).catch(() => {});
+    if (started) return;
+    started = true;
+    setInterval(() => { if (!document.hidden && authEl.hidden) refresh(); }, 4000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && authEl.hidden) refresh(); });
+  }
   render();
-  refresh(true);
-  api("GET", "/api/catalog").then(c => { CATALOG = c; }).catch(() => {});
-  setInterval(() => { if (!document.hidden) refresh(); }, 4000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+  fetch("/api/auth").then(r => r.json()).then(a => a.authed ? start() : showAuth(a.setup)).catch(() => showAuth(false));
 })();

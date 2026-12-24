@@ -292,6 +292,6 @@ for line in RAW.strip().splitlines():
     seen.add(name.lower())
     items.append({"name": name, "url": url, "plan": plan, "price": float(price), "cycle": cycle, "category": cat})
 
-out = pathlib.Path(__file__).with_name("catalog.json")
+out = pathlib.Path(__file__).resolve().parent.parent / "src" / "catalog.json"
 out.write_text(json.dumps(items, indent=1))
 print(len(items), "services ->", out)
